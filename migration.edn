@@ -1,4 +1,4 @@
 {:schema "etzhayyim.migration/v1"
  :source {:repository "etzhayyim/root" :revision "c9e7df4b327a3ee7b5ed25fb3480db45553c33ed" :path "60-apps/etzhayyim-project-researcher-bio-gene" :tree "538e93e31ce2229ad410c5f367d6775d9fb0f9f7" :tracked-files 12 :bytes 35084}
  :destination {:repository "etzhayyim/com-etzhayyim-app-researcher-bio-gene"}
- :identity {:allowed-additions ["README.edn" "migration.edn"]}}
+ :identity {:allowed-additions ["README.edn" "migration.edn" "docs/operator-quickstart.md"]}}
