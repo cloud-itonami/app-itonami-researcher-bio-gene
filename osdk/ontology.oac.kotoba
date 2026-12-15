@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-researcher-bio-gene
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.biogeneresearchpipeline.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-researcher-bio-gene")
+  (:iri-base "https://itonami.cloud/ns/bio-gene-research-pipeline#")
+
+  (class :bio-gene-research-pipeline/GenomeSequenceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/sourceRepository :bio-gene-research-pipeline/sequenceLength :bio-gene-research-pipeline/ingestionTimestamp :bio-gene-research-pipeline/normalized :bio-gene-research-pipeline/organismTaxonomyId])
+    (:invariant "A GenomeSequenceRecord must have a non-empty sourceRepository and ingestionTimestamp before normalized can be set to true.")
+    (:meaning "Tracks the origin and normalization state of genomic data from ingestion through processing."))
+
+  (class :bio-gene-research-pipeline/GeneAnnotation
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/geneSymbol :bio-gene-research-pipeline/chromosomeLocation :bio-gene-research-pipeline/annotationSource :bio-gene-research-pipeline/confidenceScore :bio-gene-research-pipeline/lastUpdated])
+    (:invariant "confidenceScore must be between 0.0 and 1.0 inclusive, and annotationSource must be a non-empty string.")
+    (:meaning "Ensures gene annotations maintain valid confidence scores and traceable sources."))
+
+  (class :bio-gene-research-pipeline/ResearchExperiment
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/experimentTitle :bio-gene-research-pipeline/hypothesisStatement :bio-gene-research-pipeline/status :bio-gene-research-pipeline/startedAt :bio-gene-research-pipeline/completedAt])
+    (:invariant "status must follow the sequence planned -> active -> completed -> archived; completedAt must be null unless status is completed or archived.")
+    (:meaning "Governs the state transitions of research experiments from planning through completion."))
+
+  (class :bio-gene-research-pipeline/DataIngestionRun
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/runId :bio-gene-research-pipeline/sourceCount :bio-gene-research-pipeline/recordsProcessed :bio-gene-research-pipeline/errorCount :bio-gene-research-pipeline/runTimestamp])
+    (:invariant "errorCount must be less than or equal to recordsProcessed, and runId must be unique across all DataIngestionRun instances.")
+    (:meaning "Validates that data ingestion runs report consistent metrics and are not duplicated."))
+
+  (class :bio-gene-research-pipeline/ResearchActor
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/actorName :bio-gene-research-pipeline/actorType :bio-gene-research-pipeline/affiliation :bio-gene-research-pipeline/active :bio-gene-research-pipeline/registeredAt])
+    (:invariant "registeredAt must be set before active can be set to true; once active is false, it cannot be re-set to true without re-registration.")
+    (:meaning "Controls the lifecycle of research actors within the pipeline."))
+
+  (class :bio-gene-research-pipeline/BioGeneCapability
+    (:extends [:kotoba/Resource])
+    (:implements [:bio-gene-research-pipeline/DomainGovernedArtifact])
+    (:primary-key :bio-gene-research-pipeline/entityId)
+    (:required [:bio-gene-research-pipeline/entityId :bio-gene-research-pipeline/capabilityName :bio-gene-research-pipeline/capabilityDescription :bio-gene-research-pipeline/version :bio-gene-research-pipeline/enabled :bio-gene-research-pipeline/lastModified])
+    (:invariant "version must conform to semantic versioning (MAJOR.MINOR.PATCH); enabled cannot change without updating lastModified.")
+    (:meaning "Manages version control and enablement state of platform capabilities."))
+
+  (relation :bio-gene-research-pipeline/genomeSequenceHasAnnotation
+    (:from :bio-gene-research-pipeline/GenomeSequenceRecord)
+    (:to :bio-gene-research-pipeline/GeneAnnotation)
+    (:foreign-key :bio-gene-research-pipeline/entityId))
+
+  (relation :bio-gene-research-pipeline/researchExperimentUsesSequence
+    (:from :bio-gene-research-pipeline/ResearchExperiment)
+    (:to :bio-gene-research-pipeline/GenomeSequenceRecord)
+    (:foreign-key :bio-gene-research-pipeline/entityId))
+
+  (relation :bio-gene-research-pipeline/dataIngestionRunProducedSequence
+    (:from :bio-gene-research-pipeline/DataIngestionRun)
+    (:to :bio-gene-research-pipeline/GenomeSequenceRecord)
+    (:foreign-key :bio-gene-research-pipeline/entityId))
+
+  (relation :bio-gene-research-pipeline/researchActorConductsExperiment
+    (:from :bio-gene-research-pipeline/ResearchActor)
+    (:to :bio-gene-research-pipeline/ResearchExperiment)
+    (:foreign-key :bio-gene-research-pipeline/entityId))
+
+  (relation :bio-gene-research-pipeline/bioGeneCapabilitySupportsExperiment
+    (:from :bio-gene-research-pipeline/BioGeneCapability)
+    (:to :bio-gene-research-pipeline/ResearchExperiment)
+    (:foreign-key :bio-gene-research-pipeline/entityId))
+
+  (action :bio-gene-research-pipeline/register-genome-sequence
+    (:target :bio-gene-research-pipeline/GenomeSequenceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new genome sequence record into the ontology with source provenance and normalization status."))
+
+  (action :bio-gene-research-pipeline/update-gene-annotation-confidence
+    (:target :bio-gene-research-pipeline/GeneAnnotation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the confidence score and annotation source for an existing gene annotation record."))
+
+  (action :bio-gene-research-pipeline/transition-experiment-status
+    (:target :bio-gene-research-pipeline/ResearchExperiment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Moves a research experiment through its lifecycle states (planned to active to completed)."))
+
+  (action :bio-gene-research-pipeline/log-ingestion-run-result
+    (:target :bio-gene-research-pipeline/DataIngestionRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the outcome metrics of a data ingestion pipeline execution including error counts."))
+
+  (action :bio-gene-research-pipeline/deactivate-research-actor
+    (:target :bio-gene-research-pipeline/ResearchActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a research actor as inactive, preventing further pipeline participation."))
+
+  (action :bio-gene-research-pipeline/enable-bio-gene-capability
+    (:target :bio-gene-research-pipeline/BioGeneCapability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enables or disables a platform capability and records the modification timestamp."))
+
+)
