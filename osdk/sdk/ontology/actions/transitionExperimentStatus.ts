@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace transitionExperimentStatus {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -53,10 +59,22 @@ export namespace transitionExperimentStatus {
       nullable: false;
       type: 'string';
     };
-    hypothesisStatement: {
-      displayName: 'HypothesisStatement';
+    hypothesis: {
+      displayName: 'Hypothesis';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     startedAt: {
@@ -86,9 +104,11 @@ export namespace transitionExperimentStatus {
   };
 
   /**
-   * Moves a research experiment through its lifecycle states (planned to active to completed).
+   * Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -103,7 +123,11 @@ export namespace transitionExperimentStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hypothesisStatement: ActionParam.PrimitiveType<'string'>;
+    readonly hypothesis: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace transitionExperimentStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Moves a research experiment through its lifecycle states (planned to active to completed).
+     * Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: transitionExperimentStatus.Params,
@@ -132,12 +156,13 @@ export namespace transitionExperimentStatus {
 }
 
 /**
- * Moves a research experiment through its lifecycle states (planned to active to completed).
+ * Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -145,7 +170,9 @@ export namespace transitionExperimentStatus {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} experimentTitle
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} hypothesisStatement
+ * @param {ActionParam.PrimitiveType<"string">} hypothesis
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace transitionExperimentStatus {
 export interface transitionExperimentStatus extends ActionDefinition<transitionExperimentStatus.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'transitionExperimentStatus';
-    description: 'Moves a research experiment through its lifecycle states (planned to active to completed).';
+    description: 'Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).';
     displayName: 'Transition Experiment Status';
     modifiedEntities: {
       ResearchExperiment: {

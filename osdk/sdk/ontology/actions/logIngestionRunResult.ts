@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logIngestionRunResult {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedAt: {
+      displayName: 'CompletedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +59,23 @@ export namespace logIngestionRunResult {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     recordsProcessed: {
       displayName: 'RecordsProcessed';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     runId: {
       displayName: 'RunId';
@@ -59,17 +83,17 @@ export namespace logIngestionRunResult {
       nullable: false;
       type: 'string';
     };
-    runTimestamp: {
-      displayName: 'RunTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    sourceCount: {
-      displayName: 'SourceCount';
+    startedAt: {
+      displayName: 'StartedAt';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'timestamp';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,9 +110,13 @@ export namespace logIngestionRunResult {
   };
 
   /**
-   * Records the outcome metrics of a data ingestion pipeline execution including error counts.
+   * Records the final outcome of a data ingestion pipeline run including record counts and error metrics.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -101,13 +129,17 @@ export namespace logIngestionRunResult {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordsProcessed: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly recordsProcessed?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly runId: ActionParam.PrimitiveType<'string'>;
 
-    readonly runTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sourceCount: ActionParam.PrimitiveType<'integer'>;
+    readonly status: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace logIngestionRunResult {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records the outcome metrics of a data ingestion pipeline execution including error counts.
+     * Records the final outcome of a data ingestion pipeline run including record counts and error metrics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logIngestionRunResult.Params,
@@ -132,29 +164,33 @@ export namespace logIngestionRunResult {
 }
 
 /**
- * Records the outcome metrics of a data ingestion pipeline execution including error counts.
+ * Records the final outcome of a data ingestion pipeline run including record counts and error metrics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"integer">} [errorCount]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} recordsProcessed
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [recordsProcessed]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"timestamp">} [runTimestamp]
- * @param {ActionParam.PrimitiveType<"integer">} sourceCount
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
+ * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface logIngestionRunResult extends ActionDefinition<logIngestionRunResult.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logIngestionRunResult';
-    description: 'Records the outcome metrics of a data ingestion pipeline execution including error counts.';
+    description: 'Records the final outcome of a data ingestion pipeline run including record counts and error metrics.';
     displayName: 'Log Ingestion Run Result';
     modifiedEntities: {
       DataIngestionRun: {

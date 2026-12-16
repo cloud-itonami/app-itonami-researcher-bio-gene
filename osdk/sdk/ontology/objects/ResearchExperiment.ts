@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GenomeSequenceRecord } from './GenomeSequenceRecord.js';
-import type { ResearchActor } from './ResearchActor.js';
 import type { BioGeneCapability } from './BioGeneCapability.js';
+import type { GeneAnnotation } from './GeneAnnotation.js';
+import type { ResearchActor } from './ResearchActor.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +19,7 @@ import type {
 
 export namespace ResearchExperiment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,19 +27,27 @@ export namespace ResearchExperiment {
     | 'executionMode'
     | 'experimentTitle'
     | 'governanceStatus'
-    | 'hypothesisStatement'
+    | 'hypothesis'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'startedAt'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly bioGeneCapability: $SingleLinkAccessor<BioGeneCapability>;
-    readonly experiments: GenomeSequenceRecord.ObjectSet;
-    readonly researchActor: $SingleLinkAccessor<ResearchActor>;
+    readonly actors: $SingleLinkAccessor<ResearchActor>;
+    readonly annotations: GeneAnnotation.ObjectSet;
+    readonly capabilities: BioGeneCapability.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +93,21 @@ export namespace ResearchExperiment {
     /**
      *   property status: active
      *
-     *   display name: 'HypothesisStatement'
+     *   display name: 'Hypothesis'
      */
-    readonly hypothesisStatement: $PropType['string'] | undefined;
+    readonly hypothesis: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface ResearchExperiment extends $ObjectTypeDefinition {
     strictProps: ResearchExperiment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResearchExperiment';
-    description: 'A planned or executed experiment within the bio-gene research workflow, tracking hypotheses and outcomes.';
+    description: 'Tracks a genomic research experiment through its lifecycle from planning to completion.';
     displayName: 'Research Experiment';
     icon: {
       type: 'blueprint';
@@ -150,20 +171,26 @@ export interface ResearchExperiment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      bioGeneCapability: $ObjectMetadata.Link<BioGeneCapability, false>;
-      experiments: $ObjectMetadata.Link<GenomeSequenceRecord, true>;
-      researchActor: $ObjectMetadata.Link<ResearchActor, false>;
+      actors: $ObjectMetadata.Link<ResearchActor, false>;
+      annotations: $ObjectMetadata.Link<GeneAnnotation, true>;
+      capabilities: $ObjectMetadata.Link<BioGeneCapability, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,21 @@ export interface ResearchExperiment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HypothesisStatement'
+       *   display name: 'Hypothesis'
        */
-      hypothesisStatement: $PropertyDef<'string', 'nullable', 'single'>;
+      hypothesis: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

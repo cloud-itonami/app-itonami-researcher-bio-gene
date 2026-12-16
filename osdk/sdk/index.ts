@@ -16,6 +16,8 @@ export {
   DataIngestionRun,
   GeneAnnotation,
   GenomeSequenceRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ResearchActor,
   ResearchExperiment,
 } from './ontology/objects.js';

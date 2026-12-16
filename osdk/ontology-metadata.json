@@ -2,7 +2,7 @@
   "actionTypes": {
     "deactivate-research-actor": {
       "apiName": "deactivate-research-actor",
-      "description": "Marks a research actor as inactive, preventing further pipeline participation.",
+      "description": "Sets a research actor to inactive status, preventing further experiment participation.",
       "displayName": "Deactivate Research Actor",
       "operations": [
         {
@@ -11,15 +11,6 @@
         }
       ],
       "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Active",
-          "required": false,
-          "typeClasses": []
-        },
         "actorName": {
           "dataType": {
             "type": "string"
@@ -38,13 +29,13 @@
           "required": true,
           "typeClasses": []
         },
-        "affiliation": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Affiliation",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -136,12 +127,48 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastActiveAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastActiveAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -169,8 +196,8 @@
     },
     "enable-bio-gene-capability": {
       "apiName": "enable-bio-gene-capability",
-      "description": "Enables or disables a platform capability and records the modification timestamp.",
-      "displayName": "Enable Bio-Gene Capability",
+      "description": "Activates a genomic analysis capability and records the validation digest for governed execution.",
+      "displayName": "Enable BioGene Capability",
       "operations": [
         {
           "objectTypeApiName": "BioGeneCapability",
@@ -178,13 +205,13 @@
         }
       ],
       "parameters": {
-        "capabilityDescription": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CapabilityDescription",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "capabilityName": {
@@ -214,15 +241,6 @@
           "required": true,
           "typeClasses": []
         },
-        "enabled": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Enabled",
-          "required": false,
-          "typeClasses": []
-        },
         "entityId": {
           "dataType": {
             "type": "string"
@@ -294,12 +312,39 @@
             }
           }
         },
-        "lastModified": {
+        "isEnabled": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEnabled",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "LastModifiedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -320,15 +365,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "version": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Version",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.enable-bio-gene-capability",
@@ -336,7 +372,7 @@
     },
     "log-ingestion-run-result": {
       "apiName": "log-ingestion-run-result",
-      "description": "Records the outcome metrics of a data ingestion pipeline execution including error counts.",
+      "description": "Records the final outcome of a data ingestion pipeline run including record counts and error metrics.",
       "displayName": "Log Ingestion Run Result",
       "operations": [
         {
@@ -345,6 +381,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,13 +497,31 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "recordsProcessed": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
           "displayName": "RecordsProcessed",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "runId": {
@@ -461,21 +533,21 @@
           "required": true,
           "typeClasses": []
         },
-        "runTimestamp": {
+        "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RunTimestamp",
-          "required": false,
+          "displayName": "StartedAt",
+          "required": true,
           "typeClasses": []
         },
-        "sourceCount": {
+        "status": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SourceCount",
+          "displayName": "Status",
           "required": true,
           "typeClasses": []
         },
@@ -503,7 +575,7 @@
     },
     "register-genome-sequence": {
       "apiName": "register-genome-sequence",
-      "description": "Registers a new genome sequence record into the ontology with source provenance and normalization status.",
+      "description": "Registers a new genome sequence record into the ontology with accession, organism, and assembly quality metadata.",
       "displayName": "Register Genome Sequence",
       "operations": [
         {
@@ -512,6 +584,24 @@
         }
       ],
       "parameters": {
+        "assemblyQuality": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AssemblyQuality",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -601,31 +691,49 @@
             }
           }
         },
-        "ingestionTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "IngestionTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "normalized": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Normalized",
-          "required": false,
-          "typeClasses": []
-        },
-        "organismTaxonomyId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "OrganismTaxonomyId",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "organismName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OrganismName",
+          "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sequenceAccession": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SequenceAccession",
+          "required": true,
           "typeClasses": []
         },
         "sequenceLength": {
@@ -634,15 +742,6 @@
           },
           "description": "",
           "displayName": "SequenceLength",
-          "required": true,
-          "typeClasses": []
-        },
-        "sourceRepository": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SourceRepository",
           "required": true,
           "typeClasses": []
         },
@@ -670,7 +769,7 @@
     },
     "transition-experiment-status": {
       "apiName": "transition-experiment-status",
-      "description": "Moves a research experiment through its lifecycle states (planned to active to completed).",
+      "description": "Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).",
       "displayName": "Transition Experiment Status",
       "operations": [
         {
@@ -679,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,13 +894,31 @@
             }
           }
         },
-        "hypothesisStatement": {
+        "hypothesis": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HypothesisStatement",
+          "displayName": "Hypothesis",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "startedAt": {
@@ -837,7 +963,7 @@
     },
     "update-gene-annotation-confidence": {
       "apiName": "update-gene-annotation-confidence",
-      "description": "Updates the confidence score and annotation source for an existing gene annotation record.",
+      "description": "Updates the confidence score and verification status of an existing gene annotation record.",
       "displayName": "Update Gene Annotation Confidence",
       "operations": [
         {
@@ -846,22 +972,22 @@
         }
       ],
       "parameters": {
-        "annotationSource": {
+        "annotatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "AnnotationSource",
-          "required": true,
+          "displayName": "AnnotatedAt",
+          "required": false,
           "typeClasses": []
         },
-        "chromosomeLocation": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChromosomeLocation",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "confidenceScore": {
@@ -870,7 +996,7 @@
           },
           "description": "",
           "displayName": "ConfidenceScore",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -927,6 +1053,15 @@
             }
           }
         },
+        "functionalDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FunctionalDescription",
+          "required": true,
+          "typeClasses": []
+        },
         "geneSymbol": {
           "dataType": {
             "type": "string"
@@ -971,12 +1106,30 @@
             }
           }
         },
-        "lastUpdated": {
+        "isVerified": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1005,117 +1158,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-researcher-bio-gene under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BioGeneCapability": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,11 +1269,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedExperiments",
-          "cardinality": "MANY",
-          "displayName": "supportedExperiments",
-          "linkTypeRid": "ri.BioGeneCapability.bio-gene-capability-supports-experiment.ResearchExperiment",
+          "apiName": "experiments",
+          "cardinality": "ONE",
+          "displayName": "experiments",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchExperiment.experiment-uses-capability.BioGeneCapability",
           "objectTypeApiName": "ResearchExperiment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bio-gene-research-ontology-to-repository-anchor.BioGeneCapability",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bio-gene-research-ontology-to-canonical-parent.BioGeneCapability",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1136,8 +1300,8 @@
         "aliases": [],
         "apiName": "BioGeneCapability",
         "datasources": [],
-        "description": "A declared capability of the research platform, describing what analytical or data-processing functions are available.",
-        "displayName": "Bio-Gene Capability",
+        "description": "Represents a genomic analysis capability that can be enabled or disabled for research workflows.",
+        "displayName": "BioGene Capability",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1146,12 +1310,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "capabilityDescription": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CapabilityDescription",
-            "rid": "ri.BioGeneCapability.capabilityDescription",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BioGeneCapability.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1194,18 +1358,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enabled": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Enabled",
-            "rid": "ri.BioGeneCapability.enabled",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "entityId": {
             "dataType": {
               "type": "string"
@@ -1242,12 +1394,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "isEnabled": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsEnabled",
+            "rid": "ri.BioGeneCapability.isEnabled",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastModifiedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.BioGeneCapability.lastModified",
+            "displayName": "LastModifiedAt",
+            "rid": "ri.BioGeneCapability.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BioGeneCapability.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BioGeneCapability.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1277,18 +1465,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "version": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Version",
-            "rid": "ri.BioGeneCapability.version",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BioGeneCapability",
@@ -1300,7 +1476,7 @@
     "DataIngestionRun": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,10 +1485,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedSequences",
+          "apiName": "processedSequences",
           "cardinality": "MANY",
-          "displayName": "producedSequences",
-          "linkTypeRid": "ri.DataIngestionRun.data-ingestion-run-produced-sequence.GenomeSequenceRecord",
+          "displayName": "processedSequences",
+          "linkTypeRid": "ri.DataIngestionRun.ingestion-run-processes-sequence.GenomeSequenceRecord",
           "objectTypeApiName": "GenomeSequenceRecord",
           "status": "ACTIVE"
         }
@@ -1321,7 +1497,7 @@
         "aliases": [],
         "apiName": "DataIngestionRun",
         "datasources": [],
-        "description": "A single execution of the crawler-normalizer pipeline that ingests and processes genomic data sources.",
+        "description": "Tracks a single execution of the bio-gene data ingestion pipeline including status, duration, and result metrics.",
         "displayName": "Data Ingestion Run",
         "icon": {
           "color": "#2D72D2",
@@ -1331,6 +1507,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DataIngestionRun.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedAt",
+            "rid": "ri.DataIngestionRun.completedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1403,12 +1603,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DataIngestionRun.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "recordsProcessed": {
             "dataType": {
               "type": "integer"
             },
             "displayName": "RecordsProcessed",
             "rid": "ri.DataIngestionRun.recordsProcessed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DataIngestionRun.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1427,24 +1651,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runTimestamp": {
+          "startedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RunTimestamp",
-            "rid": "ri.DataIngestionRun.runTimestamp",
+            "displayName": "StartedAt",
+            "rid": "ri.DataIngestionRun.startedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceCount": {
+          "status": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SourceCount",
-            "rid": "ri.DataIngestionRun.sourceCount",
+            "displayName": "Status",
+            "rid": "ri.DataIngestionRun.status",
             "status": {
               "type": "active"
             },
@@ -1485,7 +1709,7 @@
     "GeneAnnotation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1494,11 +1718,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "genomeSequence",
+          "apiName": "experiments",
           "cardinality": "ONE",
-          "displayName": "genomeSequence",
+          "displayName": "experiments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GenomeSequenceRecord.genome-sequence-has-annotation.GeneAnnotation",
+          "linkTypeRid": "ri.ResearchExperiment.experiment-annotates-gene.GeneAnnotation",
+          "objectTypeApiName": "ResearchExperiment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sequences",
+          "cardinality": "ONE",
+          "displayName": "sequences",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GenomeSequenceRecord.sequence-annotated-by-gene.GeneAnnotation",
           "objectTypeApiName": "GenomeSequenceRecord",
           "status": "ACTIVE"
         }
@@ -1507,7 +1740,7 @@
         "aliases": [],
         "apiName": "GeneAnnotation",
         "datasources": [],
-        "description": "A functional annotation record linking a gene locus to biological function, pathway, or ontology term.",
+        "description": "Stores annotation metadata for individual genes including confidence scores, functional descriptions, and reference links.",
         "displayName": "Gene Annotation",
         "icon": {
           "color": "#2D72D2",
@@ -1517,24 +1750,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "annotationSource": {
+          "annotatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "AnnotationSource",
-            "rid": "ri.GeneAnnotation.annotationSource",
+            "displayName": "AnnotatedAt",
+            "rid": "ri.GeneAnnotation.annotatedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "chromosomeLocation": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChromosomeLocation",
-            "rid": "ri.GeneAnnotation.chromosomeLocation",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GeneAnnotation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1601,6 +1834,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "functionalDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FunctionalDescription",
+            "rid": "ri.GeneAnnotation.functionalDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "geneSymbol": {
             "dataType": {
               "type": "string"
@@ -1625,12 +1870,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "isVerified": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.GeneAnnotation.lastUpdated",
+            "displayName": "IsVerified",
+            "rid": "ri.GeneAnnotation.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GeneAnnotation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GeneAnnotation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1671,7 +1940,7 @@
     "GenomeSequenceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1680,29 +1949,20 @@
       },
       "linkTypes": [
         {
+          "apiName": "ingestionRuns",
+          "cardinality": "ONE",
+          "displayName": "ingestionRuns",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DataIngestionRun.ingestion-run-processes-sequence.GenomeSequenceRecord",
+          "objectTypeApiName": "DataIngestionRun",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "annotations",
           "cardinality": "MANY",
           "displayName": "annotations",
-          "linkTypeRid": "ri.GenomeSequenceRecord.genome-sequence-has-annotation.GeneAnnotation",
+          "linkTypeRid": "ri.GenomeSequenceRecord.sequence-annotated-by-gene.GeneAnnotation",
           "objectTypeApiName": "GeneAnnotation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "genomeSequence",
-          "cardinality": "ONE",
-          "displayName": "genomeSequence",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResearchExperiment.research-experiment-uses-sequence.GenomeSequenceRecord",
-          "objectTypeApiName": "ResearchExperiment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ingestionRun",
-          "cardinality": "ONE",
-          "displayName": "ingestionRun",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DataIngestionRun.data-ingestion-run-produced-sequence.GenomeSequenceRecord",
-          "objectTypeApiName": "DataIngestionRun",
           "status": "ACTIVE"
         }
       ],
@@ -1710,7 +1970,7 @@
         "aliases": [],
         "apiName": "GenomeSequenceRecord",
         "datasources": [],
-        "description": "A raw or normalized genomic sequence ingested from an external source into the research pipeline.",
+        "description": "Represents a registered genome sequence with metadata about the source, length, and assembly quality.",
         "displayName": "Genome Sequence Record",
         "icon": {
           "color": "#2D72D2",
@@ -1720,6 +1980,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "assemblyQuality": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AssemblyQuality",
+            "rid": "ri.GenomeSequenceRecord.assemblyQuality",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GenomeSequenceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1780,36 +2064,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ingestionTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "IngestionTimestamp",
-            "rid": "ri.GenomeSequenceRecord.ingestionTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "normalized": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Normalized",
-            "rid": "ri.GenomeSequenceRecord.normalized",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "organismTaxonomyId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "OrganismTaxonomyId",
-            "rid": "ri.GenomeSequenceRecord.organismTaxonomyId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GenomeSequenceRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "organismName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OrganismName",
+            "rid": "ri.GenomeSequenceRecord.organismName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.GenomeSequenceRecord.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GenomeSequenceRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sequenceAccession": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SequenceAccession",
+            "rid": "ri.GenomeSequenceRecord.sequenceAccession",
             "status": {
               "type": "active"
             },
@@ -1822,18 +2130,6 @@
             },
             "displayName": "SequenceLength",
             "rid": "ri.GenomeSequenceRecord.sequenceLength",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceRepository": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceRepository",
-            "rid": "ri.GenomeSequenceRecord.sourceRepository",
             "status": {
               "type": "active"
             },
@@ -1874,7 +2170,7 @@
     "ResearchActor": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1886,7 +2182,7 @@
           "apiName": "experiments",
           "cardinality": "MANY",
           "displayName": "experiments",
-          "linkTypeRid": "ri.ResearchActor.research-actor-conducts-experiment.ResearchExperiment",
+          "linkTypeRid": "ri.ResearchActor.actor-conducts-experiment.ResearchExperiment",
           "objectTypeApiName": "ResearchExperiment",
           "status": "ACTIVE"
         }
@@ -1895,7 +2191,7 @@
         "aliases": [],
         "apiName": "ResearchActor",
         "datasources": [],
-        "description": "An individual researcher, automated agent, or system actor involved in the bio-gene research pipeline.",
+        "description": "Represents a human or automated agent participating in bio-gene research activities.",
         "displayName": "Research Actor",
         "icon": {
           "color": "#2D72D2",
@@ -1905,18 +2201,6 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Active",
-            "rid": "ri.ResearchActor.active",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "actorName": {
             "dataType": {
               "type": "string"
@@ -1941,12 +2225,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "affiliation": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Affiliation",
-            "rid": "ri.ResearchActor.affiliation",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchActor.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -2013,12 +2297,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.ResearchActor.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastActiveAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastActiveAt",
+            "rid": "ri.ResearchActor.lastActiveAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchActor.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.ResearchActor.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchActor.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2059,7 +2391,7 @@
     "ResearchExperiment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2068,29 +2400,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "experiments",
+          "apiName": "capabilities",
           "cardinality": "MANY",
-          "displayName": "experiments",
-          "linkTypeRid": "ri.ResearchExperiment.research-experiment-uses-sequence.GenomeSequenceRecord",
-          "objectTypeApiName": "GenomeSequenceRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "researchActor",
-          "cardinality": "ONE",
-          "displayName": "researchActor",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ResearchActor.research-actor-conducts-experiment.ResearchExperiment",
-          "objectTypeApiName": "ResearchActor",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "bioGeneCapability",
-          "cardinality": "ONE",
-          "displayName": "bioGeneCapability",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BioGeneCapability.bio-gene-capability-supports-experiment.ResearchExperiment",
+          "displayName": "capabilities",
+          "linkTypeRid": "ri.ResearchExperiment.experiment-uses-capability.BioGeneCapability",
           "objectTypeApiName": "BioGeneCapability",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "annotations",
+          "cardinality": "MANY",
+          "displayName": "annotations",
+          "linkTypeRid": "ri.ResearchExperiment.experiment-annotates-gene.GeneAnnotation",
+          "objectTypeApiName": "GeneAnnotation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "actors",
+          "cardinality": "ONE",
+          "displayName": "actors",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchActor.actor-conducts-experiment.ResearchExperiment",
+          "objectTypeApiName": "ResearchActor",
           "status": "ACTIVE"
         }
       ],
@@ -2098,7 +2429,7 @@
         "aliases": [],
         "apiName": "ResearchExperiment",
         "datasources": [],
-        "description": "A planned or executed experiment within the bio-gene research workflow, tracking hypotheses and outcomes.",
+        "description": "Tracks a genomic research experiment through its lifecycle from planning to completion.",
         "displayName": "Research Experiment",
         "icon": {
           "color": "#2D72D2",
@@ -2108,6 +2439,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchExperiment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2192,12 +2535,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hypothesisStatement": {
+          "hypothesis": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HypothesisStatement",
-            "rid": "ri.ResearchExperiment.hypothesisStatement",
+            "displayName": "Hypothesis",
+            "rid": "ri.ResearchExperiment.hypothesis",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchExperiment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchExperiment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2258,54 +2625,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bioGeneResearchOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "bioGeneResearchOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bio-gene-research-ontology-to-repository-anchor.BioGeneCapability",
+          "objectTypeApiName": "BioGeneCapability",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bioGeneResearchOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "bioGeneResearchOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bio-gene-research-ontology-to-canonical-parent.BioGeneCapability",
+          "objectTypeApiName": "BioGeneCapability",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiResearcherBioGene",
-    "description": "Ontology for managing genomic data ingestion, gene annotation, and research artifact lifecycle within the Itonami bio-gene research platform.",
-    "displayName": "Bio-Gene Research Pipeline Ontology",
+    "description": "Ontology for managing genomic research workflows including gene annotation, genome sequence records, research experiments, and data ingestion pipelines for the Itonami bio-gene research platform.",
+    "displayName": "BioGene Research Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-researcher-bio-gene-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
