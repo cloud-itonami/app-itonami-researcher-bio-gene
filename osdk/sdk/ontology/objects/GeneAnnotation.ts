@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ResearchExperiment } from './ResearchExperiment.js';
 import type { GenomeSequenceRecord } from './GenomeSequenceRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,36 +18,40 @@ import type {
 
 export namespace GeneAnnotation {
   export type PropertyKeys =
-    | 'annotationSource'
-    | 'chromosomeLocation'
+    | 'annotatedAt'
+    | 'canonicalTargetId'
     | 'confidenceScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'functionalDescription'
     | 'geneSymbol'
     | 'governanceStatus'
-    | 'lastUpdated'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly genomeSequence: $SingleLinkAccessor<GenomeSequenceRecord>;
+    readonly experiments: $SingleLinkAccessor<ResearchExperiment>;
+    readonly sequences: $SingleLinkAccessor<GenomeSequenceRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnotationSource'
+     *   display name: 'AnnotatedAt'
      */
-    readonly annotationSource: $PropType['string'] | undefined;
+    readonly annotatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChromosomeLocation'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chromosomeLocation: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,6 +85,12 @@ export namespace GeneAnnotation {
     /**
      *   property status: active
      *
+     *   display name: 'FunctionalDescription'
+     */
+    readonly functionalDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GeneSymbol'
      */
     readonly geneSymbol: $PropType['string'] | undefined;
@@ -92,9 +103,21 @@ export namespace GeneAnnotation {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'IsVerified'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +160,7 @@ export interface GeneAnnotation extends $ObjectTypeDefinition {
     strictProps: GeneAnnotation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GeneAnnotation';
-    description: 'A functional annotation record linking a gene locus to biological function, pathway, or ontology term.';
+    description: 'Stores annotation metadata for individual genes including confidence scores, functional descriptions, and reference links.';
     displayName: 'Gene Annotation';
     icon: {
       type: 'blueprint';
@@ -146,13 +169,14 @@ export interface GeneAnnotation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      genomeSequence: $ObjectMetadata.Link<GenomeSequenceRecord, false>;
+      experiments: $ObjectMetadata.Link<ResearchExperiment, false>;
+      sequences: $ObjectMetadata.Link<GenomeSequenceRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +185,15 @@ export interface GeneAnnotation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnnotationSource'
+       *   display name: 'AnnotatedAt'
        */
-      annotationSource: $PropertyDef<'string', 'nullable', 'single'>;
+      annotatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChromosomeLocation'
+       *   display name: 'CanonicalTargetId'
        */
-      chromosomeLocation: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +227,12 @@ export interface GeneAnnotation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FunctionalDescription'
+       */
+      functionalDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GeneSymbol'
        */
       geneSymbol: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +245,21 @@ export interface GeneAnnotation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'IsVerified'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

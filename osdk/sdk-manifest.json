@@ -1,18 +1,18 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-researcher-bio-gene-v1",
   "ontologyApiName": "cloudItonamiAppItonamiResearcherBioGene",
-  "ontologySha256": "82b0a89d740a143beb2f585c1aa28aa00b67a3f6cd84dbce3a44e04af752c14a",
-  "ontologyMetadataSha256": "9c0ccf32c252d14854e260ced3667d4149906aee93da962e15a1cec604a9b39b",
-  "sdkTreeSha256": "9defd4520f8c8683147ac9f4e0a3087ed410a1bef45d214c0de3c8175f8331ee",
-  "fileCount": 20,
+  "ontologySha256": "67adc15e58bee3d8aea789ed3ae5c613ce9472f75b211aa0b3aa0d8bc84ed488",
+  "ontologyMetadataSha256": "4033aa124a9c994792598a8f105f00a62bb9ef6b941c1165e852b28e25bc5b27",
+  "sdkTreeSha256": "a6699360809df37f7cf49dc11589267174d077e68b6b36838cd2b52ff14516cf",
+  "fileCount": 22,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "6781f54ad0e3f24ac37d468aaacbbc45e1260f0f8e1a1636cd6b24a3f038bb97"
+      "sha256": "74b7a98600e9f36be2279eafdb5b250c56d73bc6c734cb6df4420b32319cb73f"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "49c2c9048002999d1bfaecc4864cd16cb4441848cf40e79c1d7e14a2a49665ff"
+      "sha256": "d4f4b0732e4da0bac05d22d8f849ac3d5e59f36682024df57c8b992a485ee603"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,27 +20,27 @@
     },
     {
       "path": "sdk/ontology/actions/deactivateResearchActor.ts",
-      "sha256": "aa0d2b350327d3332c7b857ded793429c76a48c58f84eaf79b97f64b1c5539db"
+      "sha256": "a7196541cb83f7dd2beb4dc5dad535b365cf8101faf2a7dc0f42ba522364d116"
     },
     {
       "path": "sdk/ontology/actions/enableBioGeneCapability.ts",
-      "sha256": "16c707803e518c1d7d1bd7b023acd8de18f80e7cc24f6c1b2ec7252bdfa32566"
+      "sha256": "8820bfbc153ea4f28fd0afd760368caf542ab8640c9cdc0fd0f7e7767288a2ba"
     },
     {
       "path": "sdk/ontology/actions/logIngestionRunResult.ts",
-      "sha256": "d9b347cedd0fac5880f886624d2865791e0e62ab6c1872b7a78252e78b92a226"
+      "sha256": "c5bd0e7f1a0e8671cab0611fa86563565a92f685e97d3fb61bccf7a2a6598fac"
     },
     {
       "path": "sdk/ontology/actions/registerGenomeSequence.ts",
-      "sha256": "4e15f10c19707ac8c68c283ec4c0bab13c0ee3ce71a949d1b80ecc8ecb176ab8"
+      "sha256": "0e856e140e525cefa7a847002cf465e13182509ada8ad4d3a2ec89197fc57b80"
     },
     {
       "path": "sdk/ontology/actions/transitionExperimentStatus.ts",
-      "sha256": "af1a585737e03b6006cffd03736488302149ad8b94efb5bec0c6946bc94c9fa1"
+      "sha256": "549b7ccaa9aabbb5e93d22ae4d648392d32621c382b9af3ba27121d9a5a07fe3"
     },
     {
       "path": "sdk/ontology/actions/updateGeneAnnotationConfidence.ts",
-      "sha256": "f273682ad0eabfa5942ba3b3d114ad0e8ea2c570930aa41c2bd1e08eed4f09f9"
+      "sha256": "8664941ae0afc7875ae8c003add155a252fdee0053bdbee3e696bd8ad64e9d44"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +52,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "3f82e050fcb66162de942f0ff986c32a9888455578a8d9e38d0da32499435b14"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "9811cc5df9a7a828a42575d03397d2fdf3d24a8366adf65b1bc2a61d320e0019"
+      "sha256": "3853d5e4164c4d0fd437d5f317d9c1bc6a26b6fb03ace66cba6c660e261267f9"
     },
     {
       "path": "sdk/ontology/objects/BioGeneCapability.ts",
-      "sha256": "322d864b787ab28c39e8370c13d58772c015a8a89c909fbf5717951da7645704"
+      "sha256": "cb3a77ade1d3e1860aed7cf15fd8b9c2c81e0e32dd2f73a9b92bd4070aa41f7e"
     },
     {
       "path": "sdk/ontology/objects/DataIngestionRun.ts",
-      "sha256": "297aa04e83530a2efb655e7558b11305bbf716a9ebe1e84ff79e32dea7d6a406"
+      "sha256": "8941c0094d279f32e3180bb796ce2161491e9084b5434ff54ea59bba2d2417b6"
     },
     {
       "path": "sdk/ontology/objects/GeneAnnotation.ts",
-      "sha256": "32b075dbb9435cc16195c25d110a750c578e7af4b8f2a963799810b22b648369"
+      "sha256": "b0d0a2a942d475a96730d105274622ac07a6f7af924d505390654eb3622e5893"
     },
     {
       "path": "sdk/ontology/objects/GenomeSequenceRecord.ts",
-      "sha256": "cc2ef11b43186f670f56eb5a1e18e9b3fae93ccf7e193b11162b5118f4d97a33"
+      "sha256": "c62e901bd4db62711257a2f359ff09922399216403eaaba43c4372f6feada1a1"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "9eb5685d3d2c2f1e0954fd22a12aef2909ad0368ed5ead8641be6977a5f297b7"
     },
     {
       "path": "sdk/ontology/objects/ResearchActor.ts",
-      "sha256": "8a44b950944243adf3664d24ddf24cb5c44fe1b1ca278f7fd9358dfe2cec8717"
+      "sha256": "fcc931bb258ca2a73df27dd98dd4128a95fa871005fb21e904c999c0de875af6"
     },
     {
       "path": "sdk/ontology/objects/ResearchExperiment.ts",
-      "sha256": "9ca0b9ac97e0c3c46feb2be46dcf8e9306d8c9f60d03173d15ba812340098bd0"
+      "sha256": "00984a6f7138bb583ec0c85631d392dcb4df0fbaf7216331604c7227feb31540"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "ed55731fc3a307dc6313c92cdaeec7e28b117764d435d2ff5e30ad0db2df92c8"
     },
     {
       "path": "sdk/ontology/queries.ts",

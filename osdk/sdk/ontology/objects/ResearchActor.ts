@@ -17,16 +17,19 @@ import type {
 
 export namespace ResearchActor {
   export type PropertyKeys =
-    | 'active'
     | 'actorName'
     | 'actorType'
-    | 'affiliation'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'lastActiveAt'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -35,12 +38,6 @@ export namespace ResearchActor {
   }
 
   export interface Props {
-    /**
-     *   property status: active
-     *
-     *   display name: 'Active'
-     */
-    readonly active: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -56,9 +53,9 @@ export namespace ResearchActor {
     /**
      *   property status: active
      *
-     *   display name: 'Affiliation'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affiliation: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +89,33 @@ export namespace ResearchActor {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastActiveAt'
+     */
+    readonly lastActiveAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ResearchActor extends $ObjectTypeDefinition {
     strictProps: ResearchActor.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResearchActor';
-    description: 'An individual researcher, automated agent, or system actor involved in the bio-gene research pipeline.';
+    description: 'Represents a human or automated agent participating in bio-gene research activities.';
     displayName: 'Research Actor';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ResearchActor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       experiments: $ObjectMetadata.Link<ResearchExperiment, true>;
@@ -158,12 +179,6 @@ export interface ResearchActor extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
-      /**
-       *   property status: active
-       *
-       *   display name: 'Active'
-       */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,9 +194,9 @@ export interface ResearchActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Affiliation'
+       *   display name: 'CanonicalTargetId'
        */
-      affiliation: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +230,33 @@ export interface ResearchActor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastActiveAt'
+       */
+      lastActiveAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

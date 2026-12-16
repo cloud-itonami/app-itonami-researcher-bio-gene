@@ -17,24 +17,40 @@ import type {
 
 export namespace DataIngestionRun {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'errorCount'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'recordsProcessed'
+    | 'repositoryAnchorId'
     | 'runId'
-    | 'runTimestamp'
-    | 'sourceCount'
+    | 'startedAt'
+    | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly producedSequences: GenomeSequenceRecord.ObjectSet;
+    readonly processedSequences: GenomeSequenceRecord.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedAt'
+     */
+    readonly completedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -74,9 +90,21 @@ export namespace DataIngestionRun {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecordsProcessed'
      */
     readonly recordsProcessed: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +114,15 @@ export namespace DataIngestionRun {
     /**
      *   property status: active
      *
-     *   display name: 'RunTimestamp'
+     *   display name: 'StartedAt'
      */
-    readonly runTimestamp: $PropType['timestamp'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceCount'
+     *   display name: 'Status'
      */
-    readonly sourceCount: $PropType['integer'] | undefined;
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface DataIngestionRun extends $ObjectTypeDefinition {
     strictProps: DataIngestionRun.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DataIngestionRun';
-    description: 'A single execution of the crawler-normalizer pipeline that ingests and processes genomic data sources.';
+    description: 'Tracks a single execution of the bio-gene data ingestion pipeline including status, duration, and result metrics.';
     displayName: 'Data Ingestion Run';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,30 @@ export interface DataIngestionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      producedSequences: $ObjectMetadata.Link<GenomeSequenceRecord, true>;
+      processedSequences: $ObjectMetadata.Link<GenomeSequenceRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedAt'
+       */
+      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +237,21 @@ export interface DataIngestionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecordsProcessed'
        */
       recordsProcessed: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +261,15 @@ export interface DataIngestionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunTimestamp'
+       *   display name: 'StartedAt'
        */
-      runTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceCount'
+       *   display name: 'Status'
        */
-      sourceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

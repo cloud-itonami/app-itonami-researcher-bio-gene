@@ -11,12 +11,6 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deactivateResearchActor {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     actorName: {
       displayName: 'ActorName';
       multiplicity: false;
@@ -29,10 +23,10 @@ export namespace deactivateResearchActor {
       nullable: false;
       type: 'string';
     };
-    affiliation: {
-      displayName: 'Affiliation';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -65,11 +59,35 @@ export namespace deactivateResearchActor {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    lastActiveAt: {
+      displayName: 'LastActiveAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +104,14 @@ export namespace deactivateResearchActor {
   };
 
   /**
-   * Marks a research actor as inactive, preventing further pipeline participation.
+   * Sets a research actor to inactive status, preventing further experiment participation.
    */
   export interface Params {
-    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly actorName: ActionParam.PrimitiveType<'string'>;
 
     readonly actorType: ActionParam.PrimitiveType<'string'>;
 
-    readonly affiliation: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,7 +123,15 @@ export namespace deactivateResearchActor {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly lastActiveAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace deactivateResearchActor {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a research actor as inactive, preventing further pipeline participation.
+     * Sets a research actor to inactive status, preventing further experiment participation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deactivateResearchActor.Params,
@@ -132,29 +156,32 @@ export namespace deactivateResearchActor {
 }
 
 /**
- * Marks a research actor as inactive, preventing further pipeline participation.
+ * Sets a research actor to inactive status, preventing further experiment participation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [active]
  * @param {ActionParam.PrimitiveType<"string">} actorName
  * @param {ActionParam.PrimitiveType<"string">} actorType
- * @param {ActionParam.PrimitiveType<"string">} affiliation
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastActiveAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deactivateResearchActor extends ActionDefinition<deactivateResearchActor.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deactivateResearchActor';
-    description: 'Marks a research actor as inactive, preventing further pipeline participation.';
+    description: 'Sets a research actor to inactive status, preventing further experiment participation.';
     displayName: 'Deactivate Research Actor';
     modifiedEntities: {
       ResearchActor: {

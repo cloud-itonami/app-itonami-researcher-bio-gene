@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ResearchExperiment } from './ResearchExperiment.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +19,33 @@ import type {
 
 export namespace BioGeneCapability {
   export type PropertyKeys =
-    | 'capabilityDescription'
+    | 'canonicalTargetId'
     | 'capabilityName'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enabled'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastModified'
+    | 'isEnabled'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'version';
+    | 'validationDigest';
 
   export interface Links {
-    readonly supportedExperiments: ResearchExperiment.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly experiments: $SingleLinkAccessor<ResearchExperiment>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapabilityDescription'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capabilityDescription: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +67,6 @@ export namespace BioGeneCapability {
     /**
      *   property status: active
      *
-     *   display name: 'Enabled'
-     */
-    readonly enabled: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -86,9 +85,27 @@ export namespace BioGeneCapability {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'IsEnabled'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly isEnabled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastModifiedAt'
+     */
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +118,6 @@ export namespace BioGeneCapability {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Version'
-     */
-    readonly version: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +148,8 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
     strictProps: BioGeneCapability.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BioGeneCapability';
-    description: 'A declared capability of the research platform, describing what analytical or data-processing functions are available.';
-    displayName: 'Bio-Gene Capability';
+    description: 'Represents a genomic analysis capability that can be enabled or disabled for research workflows.';
+    displayName: 'BioGene Capability';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +157,15 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedExperiments: $ObjectMetadata.Link<ResearchExperiment, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      experiments: $ObjectMetadata.Link<ResearchExperiment, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +174,9 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CapabilityDescription'
+       *   display name: 'CanonicalTargetId'
        */
-      capabilityDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +198,6 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Enabled'
-       */
-      enabled: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -209,9 +216,27 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'IsEnabled'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastModifiedAt'
+       */
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +249,6 @@ export interface BioGeneCapability extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Version'
-       */
-      version: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BioGeneCapability';
     status: 'ACTIVE';

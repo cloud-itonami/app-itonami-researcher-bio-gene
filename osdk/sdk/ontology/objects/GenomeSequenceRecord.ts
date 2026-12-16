@@ -1,9 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GeneAnnotation } from './GeneAnnotation.js';
-import type { ResearchExperiment } from './ResearchExperiment.js';
 import type { DataIngestionRun } from './DataIngestionRun.js';
+import type { GeneAnnotation } from './GeneAnnotation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,26 +18,40 @@ import type {
 
 export namespace GenomeSequenceRecord {
   export type PropertyKeys =
+    | 'assemblyQuality'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'ingestionTimestamp'
-    | 'normalized'
-    | 'organismTaxonomyId'
+    | 'ontologyVerificationState'
+    | 'organismName'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
+    | 'sequenceAccession'
     | 'sequenceLength'
-    | 'sourceRepository'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly annotations: GeneAnnotation.ObjectSet;
-    readonly genomeSequence: $SingleLinkAccessor<ResearchExperiment>;
-    readonly ingestionRun: $SingleLinkAccessor<DataIngestionRun>;
+    readonly ingestionRuns: $SingleLinkAccessor<DataIngestionRun>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AssemblyQuality'
+     */
+    readonly assemblyQuality: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,33 +85,39 @@ export namespace GenomeSequenceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IngestionTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ingestionTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Normalized'
+     *   display name: 'OrganismName'
      */
-    readonly normalized: $PropType['boolean'] | undefined;
+    readonly organismName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrganismTaxonomyId'
+     *   display name: 'RegisteredAt'
      */
-    readonly organismTaxonomyId: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SequenceAccession'
+     */
+    readonly sequenceAccession: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SequenceLength'
      */
     readonly sequenceLength: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceRepository'
-     */
-    readonly sourceRepository: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +160,7 @@ export interface GenomeSequenceRecord extends $ObjectTypeDefinition {
     strictProps: GenomeSequenceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GenomeSequenceRecord';
-    description: 'A raw or normalized genomic sequence ingested from an external source into the research pipeline.';
+    description: 'Represents a registered genome sequence with metadata about the source, length, and assembly quality.';
     displayName: 'Genome Sequence Record';
     icon: {
       type: 'blueprint';
@@ -150,20 +169,31 @@ export interface GenomeSequenceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       annotations: $ObjectMetadata.Link<GeneAnnotation, true>;
-      genomeSequence: $ObjectMetadata.Link<ResearchExperiment, false>;
-      ingestionRun: $ObjectMetadata.Link<DataIngestionRun, false>;
+      ingestionRuns: $ObjectMetadata.Link<DataIngestionRun, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AssemblyQuality'
+       */
+      assemblyQuality: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,33 +227,39 @@ export interface GenomeSequenceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IngestionTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      ingestionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Normalized'
+       *   display name: 'OrganismName'
        */
-      normalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      organismName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrganismTaxonomyId'
+       *   display name: 'RegisteredAt'
        */
-      organismTaxonomyId: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SequenceAccession'
+       */
+      sequenceAccession: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SequenceLength'
        */
       sequenceLength: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceRepository'
-       */
-      sourceRepository: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

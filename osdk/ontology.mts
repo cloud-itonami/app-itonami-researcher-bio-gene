@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,122 +34,116 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-researcher-bio-gene under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objGenomeSequenceRecord = defineObject({
-  apiName: "GenomeSequenceRecord",
-  displayName: "Genome Sequence Record",
-  pluralDisplayName: "Genome Sequence Records",
-  description: "A raw or normalized genomic sequence ingested from an external source into the research pipeline.",
+export const objBioGeneCapability = defineObject({
+  apiName: "BioGeneCapability",
+  displayName: "BioGene Capability",
+  pluralDisplayName: "BioGene Capabilitys",
+  description: "Represents a genomic analysis capability that can be enabled or disabled for research workflows.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    sourceRepository: str(),
-    sequenceLength: int(),
-    ingestionTimestamp: ts(),
-    normalized: bool(),
-    organismTaxonomyId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objGeneAnnotation = defineObject({
-  apiName: "GeneAnnotation",
-  displayName: "Gene Annotation",
-  pluralDisplayName: "Gene Annotations",
-  description: "A functional annotation record linking a gene locus to biological function, pathway, or ontology term.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    geneSymbol: str(),
-    chromosomeLocation: str(),
-    annotationSource: str(),
-    confidenceScore: dbl(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objResearchExperiment = defineObject({
-  apiName: "ResearchExperiment",
-  displayName: "Research Experiment",
-  pluralDisplayName: "Research Experiments",
-  description: "A planned or executed experiment within the bio-gene research workflow, tracking hypotheses and outcomes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    experimentTitle: str(),
-    hypothesisStatement: str(),
-    status: str(),
-    startedAt: ts(),
-    completedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    capabilityName: str(),
+    isEnabled: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -156,21 +153,79 @@ export const objDataIngestionRun = defineObject({
   apiName: "DataIngestionRun",
   displayName: "Data Ingestion Run",
   pluralDisplayName: "Data Ingestion Runs",
-  description: "A single execution of the crawler-normalizer pipeline that ingests and processes genomic data sources.",
+  description: "Tracks a single execution of the bio-gene data ingestion pipeline including status, duration, and result metrics.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     runId: str(),
-    sourceCount: int(),
+    status: str(),
+    startedAt: ts(),
+    completedAt: ts(),
     recordsProcessed: int(),
     errorCount: int(),
-    runTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGeneAnnotation = defineObject({
+  apiName: "GeneAnnotation",
+  displayName: "Gene Annotation",
+  pluralDisplayName: "Gene Annotations",
+  description: "Stores annotation metadata for individual genes including confidence scores, functional descriptions, and reference links.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    geneSymbol: str(),
+    confidenceScore: dbl(),
+    functionalDescription: str(),
+    isVerified: bool(),
+    annotatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objGenomeSequenceRecord = defineObject({
+  apiName: "GenomeSequenceRecord",
+  displayName: "Genome Sequence Record",
+  pluralDisplayName: "Genome Sequence Records",
+  description: "Represents a registered genome sequence with metadata about the source, length, and assembly quality.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    sequenceAccession: str(),
+    organismName: str(),
+    sequenceLength: int(),
+    assemblyQuality: dbl(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -180,7 +235,7 @@ export const objResearchActor = defineObject({
   apiName: "ResearchActor",
   displayName: "Research Actor",
   pluralDisplayName: "Research Actors",
-  description: "An individual researcher, automated agent, or system actor involved in the bio-gene research pipeline.",
+  description: "Represents a human or automated agent participating in bio-gene research activities.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -188,46 +243,75 @@ export const objResearchActor = defineObject({
     entityId: str(),
     actorName: str(),
     actorType: str(),
-    affiliation: str(),
-    active: bool(),
+    isActive: bool(),
     registeredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastActiveAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objBioGeneCapability = defineObject({
-  apiName: "BioGeneCapability",
-  displayName: "Bio-Gene Capability",
-  pluralDisplayName: "Bio-Gene Capabilitys",
-  description: "A declared capability of the research platform, describing what analytical or data-processing functions are available.",
+export const objResearchExperiment = defineObject({
+  apiName: "ResearchExperiment",
+  displayName: "Research Experiment",
+  pluralDisplayName: "Research Experiments",
+  description: "Tracks a genomic research experiment through its lifecycle from planning to completion.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    capabilityName: str(),
-    capabilityDescription: str(),
-    version: str(),
-    enabled: bool(),
-    lastModified: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    experimentTitle: str(),
+    status: str(),
+    hypothesis: str(),
+    startedAt: ts(),
+    completedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGenomeSequenceHasAnnotation = defineLink({
-  apiName: "genomeSequenceHasAnnotation",
+export const linkExperimentUsesCapability = defineLink({
+  apiName: "experimentUsesCapability",
   one: {
-    object: objGenomeSequenceRecord,
+    object: objResearchExperiment,
+    metadata: {
+      apiName: "capabilities",
+      displayName: "capabilities",
+      pluralDisplayName: "capabilities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBioGeneCapability,
+    metadata: {
+      apiName: "experiments",
+      displayName: "experiments",
+      pluralDisplayName: "experiments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkExperimentAnnotatesGene = defineLink({
+  apiName: "experimentAnnotatesGene",
+  one: {
+    object: objResearchExperiment,
     metadata: {
       apiName: "annotations",
       displayName: "annotations",
@@ -238,63 +322,40 @@ export const linkGenomeSequenceHasAnnotation = defineLink({
   toMany: {
     object: objGeneAnnotation,
     metadata: {
-      apiName: "genomeSequence",
-      displayName: "genomeSequence",
-      pluralDisplayName: "genomeSequence",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkResearchExperimentUsesSequence = defineLink({
-  apiName: "researchExperimentUsesSequence",
-  one: {
-    object: objResearchExperiment,
-    metadata: {
       apiName: "experiments",
       displayName: "experiments",
       pluralDisplayName: "experiments",
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objGenomeSequenceRecord,
-    metadata: {
-      apiName: "genomeSequence",
-      displayName: "genomeSequence",
-      pluralDisplayName: "genomeSequence",
-      visibility: "NORMAL",
-    },
-  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDataIngestionRunProducedSequence = defineLink({
-  apiName: "dataIngestionRunProducedSequence",
+export const linkIngestionRunProcessesSequence = defineLink({
+  apiName: "ingestionRunProcessesSequence",
   one: {
     object: objDataIngestionRun,
     metadata: {
-      apiName: "producedSequences",
-      displayName: "producedSequences",
-      pluralDisplayName: "producedSequences",
+      apiName: "processedSequences",
+      displayName: "processedSequences",
+      pluralDisplayName: "processedSequences",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGenomeSequenceRecord,
     metadata: {
-      apiName: "ingestionRun",
-      displayName: "ingestionRun",
-      pluralDisplayName: "ingestionRun",
+      apiName: "ingestionRuns",
+      displayName: "ingestionRuns",
+      pluralDisplayName: "ingestionRuns",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkResearchActorConductsExperiment = defineLink({
-  apiName: "researchActorConductsExperiment",
+export const linkActorConductsExperiment = defineLink({
+  apiName: "actorConductsExperiment",
   one: {
     object: objResearchActor,
     metadata: {
@@ -307,49 +368,95 @@ export const linkResearchActorConductsExperiment = defineLink({
   toMany: {
     object: objResearchExperiment,
     metadata: {
-      apiName: "researchActor",
-      displayName: "researchActor",
-      pluralDisplayName: "researchActor",
+      apiName: "actors",
+      displayName: "actors",
+      pluralDisplayName: "actors",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkBioGeneCapabilitySupportsExperiment = defineLink({
-  apiName: "bioGeneCapabilitySupportsExperiment",
+export const linkSequenceAnnotatedByGene = defineLink({
+  apiName: "sequenceAnnotatedByGene",
   one: {
-    object: objBioGeneCapability,
+    object: objGenomeSequenceRecord,
     metadata: {
-      apiName: "supportedExperiments",
-      displayName: "supportedExperiments",
-      pluralDisplayName: "supportedExperiments",
+      apiName: "annotations",
+      displayName: "annotations",
+      pluralDisplayName: "annotations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objResearchExperiment,
+    object: objGeneAnnotation,
     metadata: {
-      apiName: "bioGeneCapability",
-      displayName: "bioGeneCapability",
-      pluralDisplayName: "bioGeneCapability",
+      apiName: "sequences",
+      displayName: "sequences",
+      pluralDisplayName: "sequences",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "bioGeneResearchOntologyToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "bioGeneResearchOntologyGovernedRecords",
+      displayName: "bioGeneResearchOntologyGovernedRecords",
+      pluralDisplayName: "bioGeneResearchOntologyGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBioGeneCapability,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "bioGeneResearchOntologyToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "bioGeneResearchOntologyDomainItems",
+      displayName: "bioGeneResearchOntologyDomainItems",
+      pluralDisplayName: "bioGeneResearchOntologyDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBioGeneCapability,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterGenomeSequence = defineCreateObjectAction({
   objectType: objGenomeSequenceRecord,
   apiName: "register-genome-sequence",
   displayName: "Register Genome Sequence",
-  description: "Registers a new genome sequence record into the ontology with source provenance and normalization status.",
+  description: "Registers a new genome sequence record into the ontology with accession, organism, and assembly quality metadata.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceRepository: reqStr(),
+    sequenceAccession: reqStr(),
+    organismName: reqStr(),
     sequenceLength: reqInt(),
-    ingestionTimestamp: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -362,13 +469,13 @@ export const actionUpdateGeneAnnotationConfidence = defineCreateObjectAction({
   objectType: objGeneAnnotation,
   apiName: "update-gene-annotation-confidence",
   displayName: "Update Gene Annotation Confidence",
-  description: "Updates the confidence score and annotation source for an existing gene annotation record.",
+  description: "Updates the confidence score and verification status of an existing gene annotation record.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     geneSymbol: reqStr(),
-    chromosomeLocation: reqStr(),
-    annotationSource: reqStr(),
+    confidenceScore: reqDbl(),
+    functionalDescription: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -381,13 +488,13 @@ export const actionTransitionExperimentStatus = defineCreateObjectAction({
   objectType: objResearchExperiment,
   apiName: "transition-experiment-status",
   displayName: "Transition Experiment Status",
-  description: "Moves a research experiment through its lifecycle states (planned to active to completed).",
+  description: "Moves a research experiment through its lifecycle states (draft to active, active to paused, etc.).",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     experimentTitle: reqStr(),
-    hypothesisStatement: reqStr(),
     status: reqStr(),
+    hypothesis: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,17 +503,17 @@ export const actionTransitionExperimentStatus = defineCreateObjectAction({
   },
 });
 
-export const actionLogIngestionRunResult = defineCreateObjectAction({
-  objectType: objDataIngestionRun,
-  apiName: "log-ingestion-run-result",
-  displayName: "Log Ingestion Run Result",
-  description: "Records the outcome metrics of a data ingestion pipeline execution including error counts.",
+export const actionEnableBioGeneCapability = defineCreateObjectAction({
+  objectType: objBioGeneCapability,
+  apiName: "enable-bio-gene-capability",
+  displayName: "Enable BioGene Capability",
+  description: "Activates a genomic analysis capability and records the validation digest for governed execution.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    runId: reqStr(),
-    sourceCount: reqInt(),
-    recordsProcessed: reqInt(),
+    capabilityName: reqStr(),
+    isEnabled: reqBool(),
+    lastModifiedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -419,13 +526,13 @@ export const actionDeactivateResearchActor = defineCreateObjectAction({
   objectType: objResearchActor,
   apiName: "deactivate-research-actor",
   displayName: "Deactivate Research Actor",
-  description: "Marks a research actor as inactive, preventing further pipeline participation.",
+  description: "Sets a research actor to inactive status, preventing further experiment participation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     actorName: reqStr(),
     actorType: reqStr(),
-    affiliation: reqStr(),
+    isActive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -434,17 +541,17 @@ export const actionDeactivateResearchActor = defineCreateObjectAction({
   },
 });
 
-export const actionEnableBioGeneCapability = defineCreateObjectAction({
-  objectType: objBioGeneCapability,
-  apiName: "enable-bio-gene-capability",
-  displayName: "Enable Bio-Gene Capability",
-  description: "Enables or disables a platform capability and records the modification timestamp.",
+export const actionLogIngestionRunResult = defineCreateObjectAction({
+  objectType: objDataIngestionRun,
+  apiName: "log-ingestion-run-result",
+  displayName: "Log Ingestion Run Result",
+  description: "Records the final outcome of a data ingestion pipeline run including record counts and error metrics.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    capabilityName: reqStr(),
-    capabilityDescription: reqStr(),
-    version: reqStr(),
+    runId: reqStr(),
+    status: reqStr(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
